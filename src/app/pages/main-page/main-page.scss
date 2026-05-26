@@ -1,0 +1,32 @@
+.main-page {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.temperature {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.search-hystory {
+    display: flex;
+    gap: 10px;
+}
+
+.weather {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: fit-content;
+    border: solid 1px gray;
+    border-radius: 5px;
+    padding: 5px;
+}
+
+.weather > div {
+    align-items: center;
+    display: flex;
+    height: 36px;
+}

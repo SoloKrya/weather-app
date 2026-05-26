@@ -1,0 +1,54 @@
+<div class="main-page">
+    <div class="search-hystory">
+        @if (searchHistory().length) {
+            <div>История поиска:</div>
+        }
+        @for (city of searchHistory(); track city) {
+            <button (click)="searchHystoryCoordinates(city)">{{ city }}</button>
+        }
+    </div>
+
+    <div>
+        <p-floatlabel variant="in">
+            <input
+                pInputText
+                id="in_label"
+                [ngModel]="city()"
+                (ngModelChange)="city.set($event)"
+                autocomplete="off"
+            />
+            <label for="in_label">Введите название города</label>
+        </p-floatlabel>
+        <p-button label="Поиск" (onClick)="searchCoordinates()" />
+    </div>
+
+    @if (error()) {
+        <div>{{ error() }}</div>
+    }
+
+    @if (loading()) {
+        <div class="card flex justify-center">
+            <p-progress-spinner ariaLabel="loading" />
+        </div>
+    }
+
+    @if (!loading() && !error() && weather(); as weatherData) {
+        <div class="weather">
+            <div>Погода в городе {{ currentCity() }}</div>
+            <div class="temperature">
+                <div>Температура: {{ temperature() }}</div>
+                <div class="measure-selector">
+                    <p-selectbutton
+                        [options]="temperatureMeasures"
+                        [ngModel]="temperatureMeasure()"
+                        (ngModelChange)="temperatureMeasure.set($event)"
+                        [allowEmpty]="false"
+                    />
+                </div>
+            </div>
+            <div>Влажность: {{ weatherData.humidity }}</div>
+            <div>Скорость ветра: {{ weatherData.windSpeed }}</div>
+            <div>Направление ветра: {{ weatherData.windDirection }}</div>
+        </div>
+    }
+</div>
